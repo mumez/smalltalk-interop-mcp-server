@@ -9,21 +9,22 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
-    - name: Install uv
-      uses: astral-sh/setup-uv@v8.0.0
+    - name: Install uv and select Python
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         version: "latest"
-
-    - name: Set up Python ${{ matrix.python-version }}
-      run: uv python install ${{ matrix.python-version }}
+        python-version: ${{ matrix.python-version }}
 
     - name: Install dependencies
-      run: uv sync
+      run: uv sync --locked
+
+    - name: Verify Python version
+      run: uv run --locked python --version
 
     - name: Lint with ruff
       run: uv run ruff check
@@ -36,6 +37,11 @@ jobs:
 
     - name: Run tests
       run: uv run pytest -v
+      env:
+        # Fail camelCase MCP field reads instead of warning. FastMCP 4's
+        # compatibility bridge is temporary.
+        # https://gofastmcp.com/docs/getting-started/upgrading/from-fastmcp-3
+        FASTMCP_MCP_CAMELCASE_COMPAT: "false"
 
     - name: Test MCP server can start
       run: |

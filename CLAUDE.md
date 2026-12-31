@@ -19,7 +19,7 @@ This is a Python-based MCP (Model Context Protocol) server designed to communica
 
 This project uses `uv` as the Python package manager. Prerequisites:
 
-- Python 3.10 or later
+- Python 3.11 or later
 - [uv](https://docs.astral.sh/uv/) package manager
 - A Smalltalk Interop Server installed in the target image:
   - [PharoSmalltalkInteropServer](https://github.com/mumez/PharoSmalltalkInteropServer) for Pharo

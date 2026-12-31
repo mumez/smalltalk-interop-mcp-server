@@ -17,7 +17,7 @@ It supports:
 
 ## Prerequisites
 
-- Python 3.10 or later
+- Python 3.11 or later
 - [uv](https://docs.astral.sh/uv/) package manager
 - A Smalltalk Interop Server installed in the target image:
   - [PharoSmalltalkInteropServer](https://github.com/mumez/PharoSmalltalkInteropServer) for Pharo
@@ -214,13 +214,13 @@ The `read_screen` tool captures screenshots and extracts UI structure for debugg
 
 ```python
 # Inspect all morphs in World
-read_screen(target_type='world')
+read_screen(target_type="world")
 
 # Inspect Spec presenter windows (Pharo only)
-read_screen(target_type='spec', capture_screenshot=false)
+read_screen(target_type="spec", capture_screenshot=False)
 
 # Inspect Roassal visualizations without screenshot (Pharo only, faster)
-read_screen(target_type='roassal', capture_screenshot=false)
+read_screen(target_type="roassal", capture_screenshot=False)
 ```
 
 **Extracted Data Includes:**
