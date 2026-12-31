@@ -3,7 +3,7 @@ name = "smalltalk-interop-mcp-server"
 version = "4.2.0"
 description = "a local MCP server to communicate with a local Pharo or Squeak Smalltalk image"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "fastmcp>=4.1.4",
     "httpx>=0.28.1"
@@ -36,7 +36,7 @@ package = true
 
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
